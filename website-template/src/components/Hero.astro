@@ -1,0 +1,201 @@
+---
+// src/components/Hero.astro
+import { site } from "../config/site";
+import { resolveImage } from "../utils/resolveImage";
+import TrustBar from "./TrustBar.astro";
+
+const heroImage = resolveImage(site.images?.hero);
+const isCentered = site.theme?.heroLayout === "centered";
+const showTrustBar = site.theme?.showTrustBar !== false;
+const eyebrow = site.heroEyebrow ?? `Serving ${site.serviceAreas.slice(0, 3).join(", ")} & nearby`;
+
+// Scattered floating paw positions — varied sizes, timings, depths
+const paws = [
+  { left: "5%",  size: 20, delay: "0s",   dur: "13s", opacity: 0.18 },
+  { left: "14%", size: 13, delay: "3.5s", dur: "17s", opacity: 0.12 },
+  { left: "23%", size: 28, delay: "1s",   dur: "11s", opacity: 0.22 },
+  { left: "35%", size: 16, delay: "6s",   dur: "15s", opacity: 0.14 },
+  { left: "47%", size: 24, delay: "2.5s", dur: "12s", opacity: 0.20 },
+  { left: "58%", size: 11, delay: "8s",   dur: "18s", opacity: 0.10 },
+  { left: "68%", size: 32, delay: "0.5s", dur: "10s", opacity: 0.25 },
+  { left: "77%", size: 18, delay: "5s",   dur: "14s", opacity: 0.15 },
+  { left: "87%", size: 22, delay: "4s",   dur: "16s", opacity: 0.18 },
+  { left: "93%", size: 14, delay: "7s",   dur: "11s", opacity: 0.13 },
+  { left: "41%", size: 9,  delay: "9s",   dur: "19s", opacity: 0.09 },
+  { left: "62%", size: 26, delay: "2s",   dur: "13s", opacity: 0.20 },
+];
+---
+
+<section class="relative overflow-hidden hero-dark" style="min-height: 92vh; display: flex; flex-direction: column; justify-content: center;">
+
+  <!-- Mesh grid overlay -->
+  <div class="absolute inset-0 mesh-pattern" aria-hidden="true"></div>
+
+  <!-- Deep radial glows -->
+  <div class="pointer-events-none absolute" style="top: 15%; left: 25%; width: 700px; height: 700px; border-radius: 50%; background: var(--brand-700); opacity: 0.18; filter: blur(120px);" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute" style="bottom: 10%; right: 15%; width: 500px; height: 500px; border-radius: 50%; background: #a855f7; opacity: 0.14; filter: blur(100px);" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute" style="top: 50%; left: 60%; width: 300px; height: 300px; border-radius: 50%; background: var(--brand-400); opacity: 0.10; filter: blur(80px);" aria-hidden="true"></div>
+
+  <!-- Floating paw prints -->
+  {paws.map((p) => (
+    <div
+      class="paw-float"
+      style={`left: ${p.left}; animation-delay: ${p.delay}; animation-duration: ${p.dur}; opacity: 0;`}
+      aria-hidden="true"
+    >
+      <svg width={p.size} height={p.size} viewBox="0 0 64 64" fill={`rgba(167,139,250,${p.opacity * 6})`}>
+        <ellipse cx="16" cy="20" rx="5" ry="7" />
+        <ellipse cx="30" cy="14" rx="5" ry="7" />
+        <ellipse cx="44" cy="18" rx="5" ry="7" />
+        <ellipse cx="54" cy="32" rx="5" ry="7" transform="rotate(20 54 32)"/>
+        <path d="M32 28c-10 0-18 6-16 16 1 5 6 10 16 10s15-5 16-10c2-10-6-16-16-16Z"/>
+      </svg>
+    </div>
+  ))}
+
+  <!-- Content -->
+  <div class={`relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 w-full ${
+    isCentered
+      ? "flex flex-col items-center text-center gap-10"
+      : "grid md:grid-cols-2 gap-14 items-center"
+  }`}>
+
+    <!-- Text block -->
+    <div data-reveal-stagger class={isCentered ? "max-w-3xl" : ""}>
+
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-7">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" style="color: var(--brand-400);">
+          <path d="M9.653 16.915l-.005-.003-.019-.01a20.759 20.759 0 0 1-1.162-.682 22.045 22.045 0 0 1-2.582-2.184C4.045 12.733 2 10.352 2 7.5a4.5 4.5 0 0 1 8-2.828A4.5 4.5 0 0 1 18 7.5c0 2.852-2.044 5.233-3.885 6.82a22.049 22.049 0 0 1-3.744 2.862l-.019.01-.005.003h-.002a.739.739 0 0 1-.69.001l-.002-.001Z" />
+        </svg>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--brand-300);">{eyebrow}</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="shimmer-text text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.02] tracking-tight">
+        {site.tagline}
+      </h1>
+
+      <p class="mt-6 text-lg text-slate-300 leading-relaxed" style="max-width: 28rem;">
+        {site.yearsInBusiness}+ years caring for North Dallas pets —
+        {site.googleReviewCount}+ five-star reviews from happy pet parents.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-wrap gap-4">
+        <!-- Pulsing phone CTA -->
+        <div class="relative inline-flex">
+          <span class="absolute inset-0 cta-ping pointer-events-none" style="border-radius: var(--radius,1.25rem); background: var(--brand-500);"></span>
+          <a
+            href={`tel:${site.phone}`}
+            class="relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-bold text-white shadow-2xl transition-all hover:scale-[1.04] hover:brightness-110 animate-gradient"
+            style="border-radius: var(--radius,1.25rem); background: linear-gradient(135deg, var(--brand-600), #a855f7, var(--brand-500)); box-shadow: 0 8px 32px rgba(124,58,237,0.55);"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+              <path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z" />
+            </svg>
+            Call {site.phoneDisplay}
+          </a>
+        </div>
+
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-white/15"
+          style="border-radius: var(--radius,1.25rem); background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(12px);"
+        >
+          Book a Grooming
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4">
+            <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Social proof -->
+      <div class="mt-10 flex items-center gap-4">
+        <div class="flex -space-x-3">
+          {["S","C","J","M","A"].map((initial, i) => (
+            <div
+              class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white"
+              style={`background: var(--brand-${[500,600,400,700,500][i]}); border-color: rgba(15,10,30,0.8);`}
+            >
+              {initial}
+            </div>
+          ))}
+        </div>
+        <div>
+          <div class="flex gap-0.5 mb-0.5">
+            {Array.from({ length: 5 }).map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-3.5 h-3.5 text-amber-400">
+                <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+              </svg>
+            ))}
+          </div>
+          <p class="text-sm text-slate-400"><strong class="text-white">{site.googleRating}</strong> · {site.googleReviewCount}+ happy pet parents</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image / placeholder -->
+    {!isCentered && (
+      <div data-reveal class="relative">
+        {heroImage ? (
+          <div class="relative aspect-[4/3] overflow-hidden" style="border-radius: var(--radius,1.25rem); box-shadow: 0 32px 80px rgba(124,58,237,0.45);">
+            <img
+              src={heroImage}
+              alt={`${site.business} — professional pet grooming in ${site.city}, TX`}
+              class="w-full h-full object-cover"
+              width="800"
+              height="600"
+            />
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(124,58,237,0.25), transparent);"></div>
+          </div>
+        ) : (
+          <div class="relative aspect-[4/3] flex flex-col items-center justify-center gap-5 overflow-hidden" style="border-radius: var(--radius,1.25rem); background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(168,85,247,0.1)); border: 1px solid rgba(167,139,250,0.2); backdrop-filter: blur(8px);">
+            <!-- Glow behind paw -->
+            <div class="absolute" style="width: 200px; height: 200px; border-radius: 50%; background: var(--brand-600); opacity: 0.2; filter: blur(40px);"></div>
+            <svg viewBox="0 0 64 64" class="relative w-28 h-28" fill="rgba(167,139,250,0.55)">
+              <ellipse cx="16" cy="20" rx="5" ry="7" />
+              <ellipse cx="30" cy="14" rx="5" ry="7" />
+              <ellipse cx="44" cy="18" rx="5" ry="7" />
+              <ellipse cx="54" cy="32" rx="5" ry="7" transform="rotate(20 54 32)"/>
+              <path d="M32 28c-10 0-18 6-16 16 1 5 6 10 16 10s15-5 16-10c2-10-6-16-16-16Z"/>
+            </svg>
+            <p class="relative text-sm font-medium" style="color: rgba(167,139,250,0.5);">[ Client photo goes here ]</p>
+          </div>
+        )}
+
+        <!-- Floating badge: Certified -->
+        <div class="absolute -bottom-5 -left-5 glass-light rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 animate-gradient" style="background: linear-gradient(135deg, var(--brand-500), #a855f7);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-white">
+              <path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-900">Certified Groomers</p>
+            <p class="text-xs text-slate-500">{site.yearsInBusiness}+ years experience</p>
+          </div>
+        </div>
+
+        <!-- Floating badge: Cage-Free -->
+        <div class="absolute -top-5 -right-5 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-2.5 animate-gradient" style="background: linear-gradient(135deg, var(--brand-600), #7e22ce); border: 1px solid rgba(167,139,250,0.3);">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-white/90 flex-shrink-0">
+            <path d="M9.653 16.915l-.005-.003-.019-.01a20.759 20.759 0 0 1-1.162-.682 22.045 22.045 0 0 1-2.582-2.184C4.045 12.733 2 10.352 2 7.5a4.5 4.5 0 0 1 8-2.828A4.5 4.5 0 0 1 18 7.5c0 2.852-2.044 5.233-3.885 6.82a22.049 22.049 0 0 1-3.744 2.862l-.019.01-.005.003h-.002a.739.739 0 0 1-.69.001l-.002-.001Z" />
+          </svg>
+          <div>
+            <p class="text-xs font-bold text-white">Cage-Free</p>
+            <p class="text-xs text-white/70">& Stress-Free</p>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5" aria-hidden="true">
+    <span class="text-xs tracking-[0.2em] uppercase" style="color: rgba(255,255,255,0.3);">Scroll</span>
+    <div style="width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(167,139,250,0.4), transparent);"></div>
+  </div>
+</section>
+
+{showTrustBar && <TrustBar />}
